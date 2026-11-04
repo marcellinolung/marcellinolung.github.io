@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" class="mono">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0A0C09">
+<meta name="theme-color" content="#262626">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="color-scheme" content="dark">
@@ -29,6 +29,32 @@
   :root[data-theme="dark"] .face{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 40px 80px -30px rgba(0,0,0,.8),0 0 60px -20px rgba(var(--accent-rgb),.25)}
   :root[data-theme="dark"] .hero::before{background-image:radial-gradient(rgba(var(--accent-rgb),.22) 1px,transparent 1.2px)}
   :root[data-theme="dark"] .card,:root[data-theme="dark"] .tile,:root[data-theme="dark"] .case-panel{box-shadow:0 0 0 1px var(--line),0 24px 50px -26px rgba(0,0,0,.7)}
+
+  /* monochrome theme: light grid hero, graphite sections */
+  :root.mono{
+    --bg:#262626; --surface:#303030; --ink:#F2F2F2; --muted:#A6A6A6; --faint:#8C8C8C; --line:#3B3B3B;
+    --glass:rgba(38,38,38,.78); --panel:#303030; --paper:#F2F2F2; --ink-2:#CFCFCF;
+    --accent:#FFFFFF; --accent-strong:#F2F2F2; --accent-hover:#FFFFFF; --accent-soft:#383838; --accent-deep:#141414;
+    --accent-light:#D9D9D9; --accent-mid:#474747; --accent-rgb:255,255,255; --on-accent:#141414;
+  }
+  :root.mono .face{--accent:#141414}
+  :root.mono .hero{--bg:#EFEFEF; --ink:#141414; --muted:#545454; --accent:#141414; --accent-strong:#141414; --accent-hover:#000; --on-accent:#F2F2F2; --accent-rgb:20,20,20; --line:#D6D6D6; background:var(--bg); color:var(--ink)}
+  :root.mono .hero::before{background-image:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:none;mask-image:none}
+  :root.mono .hero .face{--accent:#141414}
+  :root.mono .hero .btn:not(.primary){box-shadow:inset 0 0 0 1px #141414}
+  :root.mono #strapDots circle{fill:#F2F2F2}
+  :root.mono .strap{filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+  :root.mono .f-photo img{filter:grayscale(1) contrast(1.05)}
+  :root.mono .brand-tag{background:#141414;color:#F2F2F2;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+  :root.mono .brand-tag::after{background:#F2F2F2}
+  :root.mono .pass-ico svg{stroke:#FFFFFF}
+  :root.mono .pass-ico svg rect{fill:#FFFFFF}
+  :root.mono .cursor{mix-blend-mode:difference}
+  :root.mono .fly path{fill:#FFFFFF}
+  :root.mono .pass h4 em{color:#767676}
+  :root.mono .pass p{color:#4A4A4A}
+  :root.mono .pass li{background:#F0F0F0;color:#2B2B2B}
+  :root.mono .pass ul{border-top-color:#DADADA}
   body{transition:background .4s,color .4s}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:auto}
