@@ -15,9 +15,9 @@
 <style>
   :root{
     --bg:#F1EEE6; --surface:#FBFAF6; --ink:#18211C; --muted:#5E645F; --faint:#7A7F79; --line:#DCD8CC;
-    --accent:#24573F; --accent-strong:#18211C; --accent-hover:#24573F; --accent-soft:#E1E8DF; --accent-deep:#173D2B;
-    --accent-light:#3F7A5C; --accent-mid:#C9D6CB; --accent-rgb:36,87,63;
-    --accent-text:#24573F; --on-accent:#FBFAF6; --glass:rgba(251,250,246,.78); --panel:#18211C; --paper:#FBFAF6; --ink-2:#3A433D;
+    --accent:#0A7CFF; --accent-strong:#18211C; --accent-hover:#0A7CFF; --accent-soft:#E3EEFF; --accent-deep:#0057C2;
+    --accent-light:#4A9DFF; --accent-mid:#BFD8FF; --accent-rgb:10,124,255;
+    --accent-text:#0062D1; --on-accent:#FBFAF6; --glass:rgba(251,250,246,.78); --panel:#18211C; --paper:#FBFAF6; --ink-2:#3A433D;
     --radius:24px; --gutter:clamp(16px,4vw,56px);
     --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
     --hand:"Caveat","Segoe Print",cursive;
@@ -61,32 +61,35 @@
   .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 
   /* ---------- hero: centred launch, pass floats under the headline ---------- */
-  .hero{position:relative;padding:118px var(--gutter) 0;text-align:center;overflow:hidden}
+  .hero{position:relative;padding:96px var(--gutter) 0;text-align:center;overflow:hidden}
   .eyebrow{display:inline-flex;gap:10px;align-items:center;max-width:100%;padding:8px 16px 8px 8px;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 8px 24px -14px rgba(24,33,28,.25);font-size:14px;font-weight:500;text-align:left}
-  .eyebrow i{flex:none;font:600 19px/.8 var(--hand);padding:6px 11px 4px;border-radius:999px;background:var(--accent);color:var(--paper)}
-  h1{margin:22px auto 0;max-width:1200px;font-size:clamp(72px,13vw,210px);line-height:.92;letter-spacing:-.06em;font-weight:800}
+  .eyebrow i{flex:none;font:600 19px/.8 var(--hand);padding:6px 11px 4px;border-radius:999px;background:var(--accent-text);color:var(--paper)}
+  h1{margin:18px auto 0;max-width:1200px;font-size:clamp(52px,min(9vw,14vh),136px);line-height:.95;letter-spacing:-.055em;font-weight:800}
   h1 .amp > span{font:600 1.05em/.9 var(--hand);letter-spacing:0;color:var(--accent);padding:0 .04em}
   h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
   h1 .w > span{display:inline-block}
-  .sub{margin:24px auto 0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--muted);max-width:560px;letter-spacing:-.01em}
+  .sub{margin:16px auto 0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--muted);max-width:700px;letter-spacing:-.01em}
   .sub b{font:600 1.4em/1 var(--hand);color:var(--ink)}
   .ctas{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
-  .hero .ctas{justify-content:center}
+  .hero .ctas{justify-content:center;margin-top:22px}
   /* graph paper behind everything, fading out toward the bottom of the screen */
   body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(24,33,28,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(24,33,28,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 85%)}
-  .hint{margin-top:22px;color:var(--muted)}
+  .hint{margin-top:14px;color:var(--muted)}
   .br-m{display:none}
 
-  .stage{position:relative;height:440px;max-width:1000px;margin:30px auto 0}
+  .stage{position:relative;height:380px;max-width:1000px;margin:12px auto 0}
   .stage::before{content:"";position:absolute;left:50%;top:50px;width:780px;max-width:100%;height:400px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(251,250,246,.95),rgba(251,250,246,0));pointer-events:none}
   /* the pass hangs from a lanyard that runs behind the headline; .pass-slot is where it comes to rest */
   .hero > :not(.lanyard){position:relative;z-index:2}
-  .pass-slot{width:250px;height:350px;margin:8px auto 0}
+  .hero{--pw:250px;--ph:350px}
+  @media (max-height:860px){.hero{--pw:224px;--ph:314px;padding-top:86px}}
+  @media (max-height:740px){.hero{--pw:200px;--ph:280px}}
+  .pass-slot{width:var(--pw);height:var(--ph);margin:4px auto 0}
   .lanyard{position:absolute;inset:0;pointer-events:none}
   .strap{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(24,33,28,.2))}
   .strap .s-base{stroke:var(--accent)}
   .strap .s-dots{stroke:url(#strapBars)}
-  .badge{position:absolute;top:0;left:0;z-index:4;width:250px;height:350px;pointer-events:auto;cursor:grab;touch-action:none;will-change:transform;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+  .badge{position:absolute;top:0;left:0;z-index:4;width:var(--pw);height:var(--ph);pointer-events:auto;cursor:grab;touch-action:none;will-change:transform;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
   .badge.grab{cursor:grabbing}
   .badge:focus-visible{outline:3px solid var(--accent);outline-offset:8px;border-radius:26px}
   .badge-tilt{position:absolute;inset:0;transform-style:preserve-3d}
@@ -101,15 +104,15 @@
   .f-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1);pointer-events:none;-webkit-user-drag:none;user-select:none}
   .f-name{margin-top:14px;font-size:22px;font-weight:700;letter-spacing:-.03em}
   .f-role{margin-top:2px;font-size:13px;color:var(--muted)}
-  .f-role em{font:600 19px var(--hand);color:var(--accent)}
+  .f-role em{font:600 19px var(--hand);color:var(--accent-text)}
   .b-top{display:flex;justify-content:space-between;font:600 10px/1 var(--mono);letter-spacing:.14em;color:var(--muted)}
   .halftone{height:120px;margin-top:20px;display:flex;gap:6px;align-items:flex-end}
   .halftone i{flex:1;background-image:radial-gradient(circle,var(--accent) 2.3px,transparent 2.7px);background-size:8px 8px;-webkit-mask-image:linear-gradient(to top,#000 25%,transparent);mask-image:linear-gradient(to top,#000 25%,transparent)}
   .b-spec{margin-top:auto;font-size:26px;line-height:1.02;font-weight:800;letter-spacing:-.04em}
-  .b-spec em{font:600 1.3em/1 var(--hand);letter-spacing:0;color:var(--accent)}
+  .b-spec em{font:600 1.3em/1 var(--hand);letter-spacing:0;color:var(--accent-text)}
   .b-loc{align-self:flex-end;margin-top:12px;font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--muted)}
   .chip{position:absolute;z-index:3;padding:12px 16px;border-radius:16px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 20px 40px -22px rgba(24,33,28,.35);font-size:14px;font-weight:600;text-align:left;white-space:nowrap}
-  .chip small{display:block;font:600 20px/1 var(--hand);color:var(--accent);margin-bottom:5px}
+  .chip small{display:block;font:600 20px/1 var(--hand);color:var(--accent-text);margin-bottom:5px}
   .chip.k1{left:calc(50% - 400px);top:70px;rotate:-3deg}
   .chip.k2{left:calc(50% + 170px);top:40px;rotate:3deg}
   .chip.k3{left:calc(50% + 200px);top:220px;rotate:-2deg}
@@ -179,7 +182,7 @@
   .pass-ico svg{width:24px;height:24px;stroke:var(--paper)}
   .pass-ico svg rect{fill:var(--paper)}
   .pass h4{font-size:26px;line-height:1.05;letter-spacing:-.035em;font-weight:800;margin-top:26px}
-  .pass h4 em{font:600 1.3em/1 var(--hand);letter-spacing:0;color:var(--accent)}
+  .pass h4 em{font:600 1.3em/1 var(--hand);letter-spacing:0;color:var(--accent-text)}
   .pass p{font-size:15px;line-height:1.5;color:var(--muted);margin-top:10px}
   .pass ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
   .pass li{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--bg);color:var(--ink-2)}
@@ -192,7 +195,7 @@
   .j-mark{grid-column:2;grid-row:1;justify-self:center;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:24px}
   .j-year{font:700 15px/1 var(--mono);letter-spacing:.04em;color:var(--muted);background:var(--bg);padding:6px 4px;transition:color .4s}
   .j-dot{width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);transition:background .4s,box-shadow .4s}
-  .j-item.lit .j-year{color:var(--accent)}
+  .j-item.lit .j-year{color:var(--accent-text)}
   .j-item.lit .j-dot{background:var(--accent);box-shadow:0 0 0 5px rgba(var(--accent-rgb),.2)}
   .j-card{grid-row:1;background:var(--surface);border-radius:22px;padding:26px 28px;box-shadow:0 0 0 1px var(--line)}
   .j-item:nth-child(even) .j-card{grid-column:1}
@@ -268,10 +271,10 @@
     .nav .links a{padding:10px 12px;font-size:13px}
     .nav .links a.hide-s,.nav .talk{display:none}
     .brand{top:18px}
-    .hero{padding-top:92px;padding-bottom:56px}
+    .hero{padding-top:84px;padding-bottom:56px;--pw:210px;--ph:294px}
     .eyebrow{font-size:13px;padding:7px 14px 7px 7px}
     .br-m{display:inline}
-    .stage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
+    .stage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
     .stage::before{top:0}
     .pass-slot{margin:0 0 28px;grid-column:1/-1;justify-self:center}
     .chip,.chip[class*=" k"]{position:relative;left:auto;top:auto;rotate:none;white-space:normal;font-size:13px}
