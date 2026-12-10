@@ -9,7 +9,7 @@
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <title>Marcellino Lung — Technology &amp; Design</title>
 <meta name="description" content="Marcellino Lung — Information Systems student at BINUS and product designer who designs, builds and tests technology people actually use.">
 <style>
@@ -20,7 +20,7 @@
     --accent-text:#24573F; --on-accent:#FBFAF6; --glass:rgba(251,250,246,.78); --panel:#18211C; --paper:#FBFAF6; --ink-2:#3A433D;
     --radius:24px; --gutter:clamp(16px,4vw,56px);
     --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-    --serif:"Instrument Serif",Georgia,serif;
+    --hand:"Caveat","Segoe Print",cursive;
     --mono:ui-monospace,"SF Mono",Menlo,monospace;
   }
   body{transition:background .4s,color .4s}
@@ -63,14 +63,14 @@
   /* ---------- hero: centred launch, pass floats under the headline ---------- */
   .hero{position:relative;padding:118px var(--gutter) 0;text-align:center;overflow:hidden}
   .eyebrow{display:inline-flex;gap:10px;align-items:center;max-width:100%;padding:8px 16px 8px 8px;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 8px 24px -14px rgba(24,33,28,.25);font-size:14px;font-weight:500;text-align:left}
-  .eyebrow i{flex:none;font:italic 400 15px/1 var(--serif);padding:5px 11px;border-radius:999px;background:var(--accent);color:var(--paper)}
+  .eyebrow i{flex:none;font:600 19px/.8 var(--hand);padding:6px 11px 4px;border-radius:999px;background:var(--accent);color:var(--paper)}
   h1{margin:28px auto 0;max-width:1200px;font-size:clamp(46px,7vw,104px);line-height:.98;letter-spacing:-.05em;font-weight:800}
   h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
   h1 .w > span{display:inline-block}
   h1 .swap{display:inline-grid;vertical-align:top;overflow:hidden;clip-path:inset(0 -0.2em);padding-bottom:.06em;text-align:left;transition:width .5s cubic-bezier(.3,1,.4,1)}
-  h1 .swap span{grid-area:1/1;white-space:nowrap;justify-self:start;width:max-content;font:italic 400 1.12em/.875 var(--serif);letter-spacing:-.02em;color:var(--accent);padding-right:.05em}
+  h1 .swap span{grid-area:1/1;white-space:nowrap;justify-self:start;width:max-content;font:600 1.28em/.77 var(--hand);letter-spacing:-.01em;color:var(--accent);padding-right:.05em}
   .sub{margin:24px auto 0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--muted);max-width:560px;letter-spacing:-.01em}
-  .sub b{font:italic 400 1.2em/1 var(--serif);color:var(--ink)}
+  .sub b{font:600 1.4em/1 var(--hand);color:var(--ink)}
   .ctas{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
   .hero .ctas{justify-content:center}
   .br-m{display:none}
@@ -88,15 +88,15 @@
   .f-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1);pointer-events:none;-webkit-user-drag:none;user-select:none}
   .f-name{margin-top:14px;font-size:22px;font-weight:700;letter-spacing:-.03em}
   .f-role{margin-top:2px;font-size:13px;color:var(--muted)}
-  .f-role em{font:italic 400 15px var(--serif);color:var(--accent)}
+  .f-role em{font:600 19px var(--hand);color:var(--accent)}
   .b-top{display:flex;justify-content:space-between;font:600 10px/1 var(--mono);letter-spacing:.14em;color:var(--muted)}
   .halftone{height:130px;margin-top:22px;display:flex;gap:6px;align-items:flex-end}
   .halftone i{flex:1;background-image:radial-gradient(circle,var(--accent) 2.3px,transparent 2.7px);background-size:8px 8px;-webkit-mask-image:linear-gradient(to top,#000 25%,transparent);mask-image:linear-gradient(to top,#000 25%,transparent)}
   .b-spec{margin-top:auto;font-size:26px;line-height:1.02;font-weight:800;letter-spacing:-.04em}
-  .b-spec em{font:italic 400 1.1em/1 var(--serif);letter-spacing:-.01em;color:var(--accent)}
+  .b-spec em{font:600 1.3em/1 var(--hand);letter-spacing:0;color:var(--accent)}
   .b-loc{align-self:flex-end;margin-top:12px;font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--muted)}
   .chip{position:absolute;z-index:3;padding:12px 16px;border-radius:16px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 20px 40px -22px rgba(24,33,28,.35);font-size:14px;font-weight:600;text-align:left;white-space:nowrap}
-  .chip small{display:block;font:italic 400 16px/1 var(--serif);color:var(--accent);margin-bottom:5px}
+  .chip small{display:block;font:600 20px/1 var(--hand);color:var(--accent);margin-bottom:5px}
   .chip.k1{left:calc(50% - 400px);top:70px;rotate:-3deg}
   .chip.k2{left:calc(50% + 170px);top:40px;rotate:3deg}
   .chip.k3{left:calc(50% + 200px);top:220px;rotate:-2deg}
@@ -106,7 +106,7 @@
   section.block{padding:140px var(--gutter)}
   .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
   h2{font-size:clamp(38px,5vw,72px);line-height:1;letter-spacing:-.04em;font-weight:700}
-  h2 em{font:italic 400 1.1em/1 var(--serif);letter-spacing:-.01em;color:var(--accent)}
+  h2 em{font:600 1.25em/1 var(--hand);letter-spacing:-.01em;color:var(--accent)}
   .head p{max-width:380px;color:var(--muted);font-size:17px;line-height:1.5}
 
   /* work: collage -> grid */
@@ -166,7 +166,7 @@
   .pass-ico svg{width:24px;height:24px;stroke:var(--paper)}
   .pass-ico svg rect{fill:var(--paper)}
   .pass h4{font-size:26px;line-height:1.05;letter-spacing:-.035em;font-weight:800;margin-top:26px}
-  .pass h4 em{font:italic 400 1.15em/1 var(--serif);letter-spacing:-.01em;color:var(--accent)}
+  .pass h4 em{font:600 1.3em/1 var(--hand);letter-spacing:0;color:var(--accent)}
   .pass p{font-size:15px;line-height:1.5;color:var(--muted);margin-top:10px}
   .pass ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
   .pass li{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--bg);color:var(--ink-2)}
