@@ -1,64 +1,32 @@
 <!doctype html>
-<html lang="en" data-theme="dark" class="mono">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#262626">
+<meta name="theme-color" content="#F1EEE6">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <title>Marcellino Lung — Technology &amp; Design</title>
 <meta name="description" content="Marcellino Lung — Information Systems student at BINUS and product designer who designs, builds and tests technology people actually use.">
 <style>
   :root{
-    --bg:#FBFAF7; --surface:#FFFFFF; --ink:#141414; --muted:#76736D; --faint:#86827B; --line:#E6E3DC;
-    --accent:#F56300; --accent-strong:#C24A00; --accent-hover:#AD4200; --accent-soft:#FFEBDD; --accent-deep:#B84800;
-    --accent-light:#FF8A3D; --accent-mid:#F5D3B5; --accent-rgb:245,99,0;
-    --accent-text:var(--accent-strong); --on-accent:#FFFFFF; --glass:rgba(255,255,255,.72); --panel:#141414; --paper:#FFFFFF; --ink-2:#3A3A3C;
+    --bg:#F1EEE6; --surface:#FBFAF6; --ink:#18211C; --muted:#5E645F; --faint:#7A7F79; --line:#DCD8CC;
+    --accent:#24573F; --accent-strong:#18211C; --accent-hover:#24573F; --accent-soft:#E1E8DF; --accent-deep:#173D2B;
+    --accent-light:#3F7A5C; --accent-mid:#C9D6CB; --accent-rgb:36,87,63;
+    --accent-text:#24573F; --on-accent:#FBFAF6; --glass:rgba(251,250,246,.78); --panel:#18211C; --paper:#FBFAF6; --ink-2:#3A433D;
     --radius:24px; --gutter:clamp(16px,4vw,56px);
+    --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Instrument Serif",Georgia,serif;
     --mono:ui-monospace,"SF Mono",Menlo,monospace;
   }
-  :root[data-theme="dark"]{
-    --bg:#0A0C09; --surface:#14170F; --ink:#F1F5EC; --muted:#9AA393; --faint:#7E8778; --line:#272C22;
-    --glass:rgba(22,26,17,.72); --panel:#1C2116; --paper:#F4F6F0; --ink-2:#C9D0C2;
-    --accent:#7CFF2B; --accent-strong:#7CFF2B; --accent-hover:#9BFF5C; --accent-soft:#1D2A13; --accent-deep:#2F8A00;
-    --accent-light:#B4FF7A; --accent-mid:#2C3D1E; --accent-rgb:124,255,43; --on-accent:#0A0C09;
-  }
-  /* the pass stays a white card, even on the dark theme */
-  :root[data-theme="dark"] .face{--ink:#141414; --muted:#6B7065; --surface:#FFFFFF; --bg:#EEF1EA; --accent:var(--accent-deep)}
-  :root[data-theme="dark"] .face{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 40px 80px -30px rgba(0,0,0,.8),0 0 60px -20px rgba(var(--accent-rgb),.25)}
-  :root[data-theme="dark"] .hero::before{background-image:radial-gradient(rgba(var(--accent-rgb),.22) 1px,transparent 1.2px)}
-  :root[data-theme="dark"] .card,:root[data-theme="dark"] .tile,:root[data-theme="dark"] .case-panel{box-shadow:0 0 0 1px var(--line),0 24px 50px -26px rgba(0,0,0,.7)}
-
-  /* monochrome theme: light grid hero, graphite sections */
-  :root.mono{
-    --bg:#262626; --surface:#303030; --ink:#F2F2F2; --muted:#A6A6A6; --faint:#8C8C8C; --line:#3B3B3B;
-    --glass:rgba(38,38,38,.78); --panel:#303030; --paper:#F2F2F2; --ink-2:#CFCFCF;
-    --accent:#FFFFFF; --accent-strong:#F2F2F2; --accent-hover:#FFFFFF; --accent-soft:#383838; --accent-deep:#141414;
-    --accent-light:#D9D9D9; --accent-mid:#474747; --accent-rgb:255,255,255; --on-accent:#141414;
-  }
-  :root.mono .face{--accent:#141414}
-  :root.mono .hero{--bg:#EFEFEF; --ink:#141414; --muted:#545454; --accent:#141414; --accent-strong:#141414; --accent-hover:#000; --on-accent:#F2F2F2; --accent-rgb:20,20,20; --line:#D6D6D6; background:var(--bg); color:var(--ink)}
-  :root.mono .hero::before{background-image:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:none;mask-image:none}
-  :root.mono .hero .face{--accent:#141414}
-  :root.mono .hero .btn:not(.primary){box-shadow:inset 0 0 0 1px #141414}
-  :root.mono #strapDots circle{fill:#F2F2F2}
-  :root.mono .strap{filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
-  :root.mono .f-photo img{filter:grayscale(1) contrast(1.05)}
-  :root.mono .brand-tag{background:#141414;color:#F2F2F2;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
-  :root.mono .brand-tag::after{background:#F2F2F2}
-  :root.mono .pass-ico svg{stroke:#FFFFFF}
-  :root.mono .pass-ico svg rect{fill:#FFFFFF}
-  :root.mono .cursor{mix-blend-mode:difference}
-  :root.mono .fly path{fill:#FFFFFF}
-  :root.mono .pass h4 em{color:#767676}
-  :root.mono .pass p{color:#4A4A4A}
-  :root.mono .pass li{background:#F0F0F0;color:#2B2B2B}
-  :root.mono .pass ul{border-top-color:#DADADA}
   body{transition:background .4s,color .4s}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:auto}
-  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   .label{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
@@ -92,55 +60,53 @@
   .btn.icon svg{width:20px;height:20px}
   .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;min-height:100vh;min-height:100svh;padding:110px var(--gutter) 60px;display:flex;align-items:center;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(var(--accent-rgb),.16) 1px,transparent 1.2px);background-size:28px 28px;mask-image:radial-gradient(ellipse 60% 70% at 72% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse 60% 70% at 72% 40%,#000 10%,transparent 70%);pointer-events:none}
-  .hero-copy{position:relative;z-index:2;max-width:min(780px,54vw);padding-top:40px}
-  .hero-copy .label{margin-bottom:28px;display:flex;gap:10px;align-items:center}
-  .hero-copy .label i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
-  h1{font-size:clamp(44px,5.8vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:700}
+  /* ---------- hero: centred launch, pass floats under the headline ---------- */
+  .hero{position:relative;padding:118px var(--gutter) 0;text-align:center;overflow:hidden}
+  .eyebrow{display:inline-flex;gap:10px;align-items:center;max-width:100%;padding:8px 16px 8px 8px;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 8px 24px -14px rgba(24,33,28,.25);font-size:14px;font-weight:500;text-align:left}
+  .eyebrow i{flex:none;font:italic 400 15px/1 var(--serif);padding:5px 11px;border-radius:999px;background:var(--accent);color:var(--paper)}
+  h1{margin:28px auto 0;max-width:1200px;font-size:clamp(46px,7vw,104px);line-height:.98;letter-spacing:-.05em;font-weight:800}
   h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
   h1 .w > span{display:inline-block}
-  h1 .swap{color:var(--accent);display:inline-grid;vertical-align:top;overflow:hidden;clip-path:inset(0 -0.2em);padding-bottom:.06em}
-  h1 .swap span{grid-area:1/1;white-space:nowrap;justify-self:start;width:max-content}
-  .sub{margin-top:28px;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--muted);max-width:540px;letter-spacing:-.01em}
-  .sub b{color:var(--ink);font-weight:600}
-  .ctas{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
-  .hint{margin-top:28px;color:var(--muted)}
+  h1 .swap{display:inline-grid;vertical-align:top;overflow:hidden;clip-path:inset(0 -0.2em);padding-bottom:.06em;text-align:left;transition:width .5s cubic-bezier(.3,1,.4,1)}
+  h1 .swap span{grid-area:1/1;white-space:nowrap;justify-self:start;width:max-content;font:italic 400 1.12em/.875 var(--serif);letter-spacing:-.02em;color:var(--accent);padding-right:.05em}
+  .sub{margin:24px auto 0;font-size:clamp(17px,1.5vw,20px);line-height:1.45;color:var(--muted);max-width:560px;letter-spacing:-.01em}
+  .sub b{font:italic 400 1.2em/1 var(--serif);color:var(--ink)}
+  .ctas{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero .ctas{justify-content:center}
+  .br-m{display:none}
 
-  /* lanyard */
-  .lanyard{position:absolute;top:0;right:0;width:58%;height:100%;z-index:3;pointer-events:none}
-  .strap{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(60,30,10,.22))}
-  .strap .s-base{stroke:var(--accent)}
-  .strap .s-dots{stroke:url(#strapDots)}
-  .badge{position:absolute;top:0;left:0;width:316px;height:460px;pointer-events:auto;cursor:grab;touch-action:none;will-change:transform;transform-style:preserve-3d}
-  .badge-tilt{position:absolute;inset:0;transform-style:preserve-3d}
-  .badge.grab{cursor:grabbing}
-  .badge-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.25,1.35,.45,1)}
-  .badge.flipped .badge-inner{transform:rotateY(180deg)}
-  .face{position:absolute;inset:0;border-radius:18px;background:var(--surface);color:var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:20px 22px 18px;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 40px 70px -28px rgba(60,30,10,.35),0 12px 24px -14px rgba(0,0,0,.16)}
-  .face.back{transform:rotateY(180deg)}
-  .clip{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:22px;height:46px;border-radius:11px;background:linear-gradient(90deg,#B8B6B1,#EDEBE6 45%,#A9A7A2);box-shadow:0 2px 5px rgba(0,0,0,.2);z-index:2}
-  .clip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:40px;height:12px;border-radius:4px;background:linear-gradient(#E7E5E0,#B5B3AE)}
-  .slot{width:58px;height:8px;border-radius:8px;background:var(--bg);margin:0 auto 14px;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
-  .f-name{text-align:center;font-size:25px;font-weight:700;letter-spacing:-.03em}
-  .f-photo{flex:1;min-height:0;margin:8px 0 10px;position:relative;overflow:hidden}
-  .f-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;pointer-events:none;-webkit-user-drag:none;user-select:none}
-  .f-role{text-align:center;font-size:31px;line-height:1;font-weight:800;letter-spacing:-.04em}
-  .f-role em{font-style:normal;color:var(--accent)}
-  .f-loc,.b-loc{font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--muted)}
-  .f-loc{text-align:center;margin-top:10px}
+  .stage{position:relative;height:440px;max-width:1000px;margin:30px auto 0}
+  .stage::before{content:"";position:absolute;left:50%;top:50px;width:780px;max-width:100%;height:400px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(251,250,246,.95),rgba(251,250,246,0));pointer-events:none}
+  .hero-pass{position:absolute;left:50%;top:8px;width:250px;height:350px;margin-left:-125px;perspective:1200px;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .hero-pass:focus-visible{outline:3px solid var(--accent);outline-offset:8px;border-radius:26px}
+  .badge-tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+  .badge-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotate(-4deg);transition:transform .9s cubic-bezier(.25,1.35,.45,1)}
+  .hero-pass.flipped .badge-inner{transform:rotate(-4deg) rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:26px;background:var(--surface);color:var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:16px;display:flex;flex-direction:column;text-align:left;box-shadow:0 0 0 1px var(--line),0 50px 80px -40px rgba(24,33,28,.45),0 20px 30px -24px rgba(0,0,0,.2)}
+  .face.back{transform:rotateY(180deg);padding:20px}
+  .f-photo{flex:1;min-height:0;border-radius:16px;position:relative;overflow:hidden;background:#E6E4DF}
+  .f-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1);pointer-events:none;-webkit-user-drag:none;user-select:none}
+  .f-name{margin-top:14px;font-size:22px;font-weight:700;letter-spacing:-.03em}
+  .f-role{margin-top:2px;font-size:13px;color:var(--muted)}
+  .f-role em{font:italic 400 15px var(--serif);color:var(--accent)}
   .b-top{display:flex;justify-content:space-between;font:600 10px/1 var(--mono);letter-spacing:.14em;color:var(--muted)}
-  .halftone{height:150px;margin-top:20px;display:flex;gap:6px;align-items:flex-end}
+  .halftone{height:130px;margin-top:22px;display:flex;gap:6px;align-items:flex-end}
   .halftone i{flex:1;background-image:radial-gradient(circle,var(--accent) 2.3px,transparent 2.7px);background-size:8px 8px;-webkit-mask-image:linear-gradient(to top,#000 25%,transparent);mask-image:linear-gradient(to top,#000 25%,transparent)}
-  .b-spec{margin-top:auto;font-size:31px;line-height:1.02;font-weight:800;letter-spacing:-.04em}
-  .b-loc{align-self:flex-end;margin-top:14px}
+  .b-spec{margin-top:auto;font-size:26px;line-height:1.02;font-weight:800;letter-spacing:-.04em}
+  .b-spec em{font:italic 400 1.1em/1 var(--serif);letter-spacing:-.01em;color:var(--accent)}
+  .b-loc{align-self:flex-end;margin-top:12px;font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--muted)}
+  .chip{position:absolute;z-index:3;padding:12px 16px;border-radius:16px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 20px 40px -22px rgba(24,33,28,.35);font-size:14px;font-weight:600;text-align:left;white-space:nowrap}
+  .chip small{display:block;font:italic 400 16px/1 var(--serif);color:var(--accent);margin-bottom:5px}
+  .chip.k1{left:calc(50% - 400px);top:70px;rotate:-3deg}
+  .chip.k2{left:calc(50% + 170px);top:40px;rotate:3deg}
+  .chip.k3{left:calc(50% + 200px);top:220px;rotate:-2deg}
+  .chip.k4{left:calc(50% - 380px);top:230px;rotate:2deg}
 
   /* ---------- sections ---------- */
   section.block{padding:140px var(--gutter)}
   .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
   h2{font-size:clamp(38px,5vw,72px);line-height:1;letter-spacing:-.04em;font-weight:700}
-  h2 em{font-style:normal;color:var(--accent)}
+  h2 em{font:italic 400 1.1em/1 var(--serif);letter-spacing:-.01em;color:var(--accent)}
   .head p{max-width:380px;color:var(--muted);font-size:17px;line-height:1.5}
 
   /* work: collage -> grid */
@@ -190,19 +156,20 @@
   .xp-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:28px}
   .xp-head h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;font-weight:700}
   .xp{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-top:12px}
-  .pass{--tilt:0deg;position:relative;background:#fff;color:#141414;border-radius:20px;padding:22px 24px 24px;transform:rotate(var(--tilt));transition:transform .5s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 50px -24px rgba(var(--accent-rgb),.35)}
+  .pass{--tilt:0deg;position:relative;background:var(--surface);color:var(--ink);border-radius:22px;padding:22px 24px 24px;transform:rotate(var(--tilt));transition:transform .5s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;box-shadow:0 0 0 1px var(--line),0 30px 60px -32px rgba(24,33,28,.4)}
   .pass:nth-child(1){--tilt:-2.5deg}.pass:nth-child(2){--tilt:1.5deg;margin-top:28px}.pass:nth-child(3){--tilt:-1deg}
   .pass:hover{transform:rotate(0deg) translateY(-6px)}
-  .pass::before{content:"";display:block;width:52px;height:8px;border-radius:8px;background:#EEF1EA;box-shadow:inset 0 1px 2px rgba(0,0,0,.18);margin:0 auto 18px}
+  .pass::before{content:"";display:block;width:52px;height:8px;border-radius:8px;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.14);margin:0 auto 18px}
   .pass-top{display:flex;justify-content:space-between;align-items:center}
-  .pass-no{font:700 12px/1 var(--mono);letter-spacing:.1em;color:#6B7065}
-  .pass-ico{width:46px;height:46px;border-radius:14px;background:#141414;display:grid;place-items:center}
-  .pass-ico svg{width:24px;height:24px}
+  .pass-no{font:700 12px/1 var(--mono);letter-spacing:.1em;color:var(--muted)}
+  .pass-ico{width:46px;height:46px;border-radius:14px;background:var(--accent);display:grid;place-items:center}
+  .pass-ico svg{width:24px;height:24px;stroke:var(--paper)}
+  .pass-ico svg rect{fill:var(--paper)}
   .pass h4{font-size:26px;line-height:1.05;letter-spacing:-.035em;font-weight:800;margin-top:26px}
-  .pass h4 em{font-style:normal;color:#2F8A00}
-  .pass p{font-size:15px;line-height:1.5;color:#4A4E45;margin-top:10px}
-  .pass ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;padding-top:18px;border-top:1px dashed #D9DCD3}
-  .pass li{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;background:#F1F4EC;color:#2B2E28}
+  .pass h4 em{font:italic 400 1.15em/1 var(--serif);letter-spacing:-.01em;color:var(--accent)}
+  .pass p{font-size:15px;line-height:1.5;color:var(--muted);margin-top:10px}
+  .pass ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+  .pass li{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--bg);color:var(--ink-2)}
 
   /* recognition: two big numbers that count up */
   section.recog{padding-top:0}
@@ -316,13 +283,13 @@
     .nav .links a{padding:10px 12px;font-size:13px}
     .nav .links a.hide-s,.nav .talk{display:none}
     .brand{top:18px}
-    .hero{flex-direction:column;align-items:stretch;padding-top:90px}
-    .hero-copy{padding-top:0;max-width:none}
-    .lanyard{position:relative;width:100%;height:540px;margin-top:28px}
-    .badge{width:264px;height:390px}
-    .f-role,.b-spec{font-size:26px}
-    .halftone{height:110px}
-    .hero::before{mask-image:radial-gradient(ellipse 90% 40% at 50% 75%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse 90% 40% at 50% 75%,#000 10%,transparent 70%)}
+    .hero{padding-top:92px;padding-bottom:56px}
+    .eyebrow{font-size:13px;padding:7px 14px 7px 7px}
+    .br-m{display:inline}
+    .stage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
+    .stage::before{top:0}
+    .hero-pass{position:relative;left:auto;top:auto;margin:0 0 28px;grid-column:1/-1;justify-self:center}
+    .chip,.chip[class*=" k"]{position:relative;left:auto;top:auto;rotate:none;white-space:normal;font-size:13px}
     .work{height:auto;padding-top:120px}
     .work-title{position:relative;left:auto;top:auto;transform:none;text-align:left;margin-bottom:32px}
     .work-title h2{font-size:clamp(46px,13vw,72px)}
@@ -351,7 +318,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none}
-    .badge-inner,.nav .pill{transition:none}
+    .badge-inner,.nav .pill,h1 .swap{transition:none}
   }
 </style>
 </head>
@@ -377,52 +344,39 @@
 
 <!-- HERO -->
 <header class="hero" id="home">
-  <div class="hero-copy">
-    <h1 aria-label="Technology, designed for people to use.">
-      <span class="w"><span>Technology,</span></span><br>
-      <span class="w"><span>designed</span></span> <span class="w"><span>for</span></span><br>
-      <span class="w"><span>people</span></span> <span class="w"><span>to</span></span> <span class="swap" aria-hidden="true"><span>use.</span><span>trust.</span><span>come back to.</span></span>
-    </h1>
-    <p class="sub"><b>Next stop:</b> Junior Product Designer at Apple Developer Academy @ Bali.</p>
-    <div class="ctas">
-      <a class="btn primary" href="#work">See my work</a>
-      <a class="btn ghost" href="#about">About me</a>
-    </div>
-    <p class="label hint">Drag the pass · tap to flip</p>
+  <span class="eyebrow"><i>Next</i>Junior Product Designer · Apple Developer Academy @ Bali</span>
+  <h1 aria-label="Technology, designed for people to use.">
+    <span class="w"><span>Technology,</span></span> <span class="w"><span>designed</span></span><br>
+    <span class="w"><span>for</span></span> <span class="w"><span>people</span></span> <span class="w"><span>to</span></span><br class="br-m"> <span class="swap" aria-hidden="true"><span>use.</span><span>trust.</span><span>come back to.</span></span>
+  </h1>
+  <p class="sub"><b>I'm Marcel,</b> a product designer who builds. Research, design, ship, then measure.</p>
+  <div class="ctas">
+    <a class="btn primary" href="#work">See my work</a>
+    <a class="btn ghost" href="#about">About me</a>
   </div>
 
-  <div class="lanyard" id="lanyard">
-    <svg class="strap" aria-hidden="true">
-      <defs>
-        <pattern id="strapDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.8" fill="#0A0C09" fill-opacity=".8"/></pattern>
-        <!-- halftone is dense at both ends of the strap and fades out in the middle -->
-        <linearGradient id="strapFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="300"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff"/></linearGradient>
-        <mask id="strapMask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000"><rect id="strapMaskRect" x="-2000" y="-2000" width="6000" height="6000" fill="url(#strapFade)"/></mask>
-      </defs>
-      <path id="sBase" class="s-base" fill="none" stroke-width="36"/>
-      <path id="sDots" class="s-dots" fill="none" stroke-width="34" mask="url(#strapMask)"/>
-    </svg>
-    <div class="badge" id="badge" data-cursor="Drag" role="button" tabindex="0" aria-label="Marcel's pass. Press to flip.">
+  <div class="stage" id="stage">
+    <div class="hero-pass" id="badge" data-cursor="Flip" role="button" tabindex="0" aria-label="Marcel's pass. Press to flip.">
       <div class="badge-tilt" id="badgeTilt">
-      <span class="clip"></span>
-      <div class="badge-inner">
-        <div class="face front">
-          <div class="slot"></div>
-          <div class="f-name">Marcellino Lung</div>
-          <div class="f-photo"><img src="assets/marcel.webp" alt="Marcellino Lung" draggable="false" decoding="async"></div>
-          <div class="f-role">Product<br><em>Designer</em></div>
-          <div class="f-loc">JAKARTA</div>
+        <div class="badge-inner">
+          <div class="face front">
+            <div class="f-photo"><img src="assets/marcel.webp" alt="Marcellino Lung" draggable="false" decoding="async"></div>
+            <div class="f-name">Marcellino Lung</div>
+            <div class="f-role"><em>Product Designer</em> · Jakarta</div>
+          </div>
+          <div class="face back">
+            <div class="b-top"><span>PORTFOLIO / 2026</span><span>NO. 001</span></div>
+            <div class="halftone" aria-hidden="true"><i style="height:38%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:72%"></i><i style="height:60%"></i><i style="height:100%"></i><i style="height:82%"></i></div>
+            <div class="b-spec">Product Design, Technology <em>&amp;</em> Data</div>
+            <div class="b-loc">BINUS · JAKARTA</div>
+          </div>
         </div>
-        <div class="face back">
-          <div class="slot"></div>
-          <div class="b-top"><span>PORTFOLIO / 2026</span><span>NO. 001</span></div>
-          <div class="halftone" aria-hidden="true"><i style="height:38%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:72%"></i><i style="height:60%"></i><i style="height:100%"></i><i style="height:82%"></i></div>
-          <div class="b-spec">Product Design, Technology &amp; Data</div>
-          <div class="b-loc">BINUS · JAKARTA</div>
-        </div>
-      </div>
       </div>
     </div>
+    <div class="chip k1"><small>Design</small>Figma · Prototyping</div>
+    <div class="chip k2"><small>Build</small>HTML · CSS · JS</div>
+    <div class="chip k3"><small>Data</small>SQL · Looker Studio</div>
+    <div class="chip k4"><small>Recognition</small>Top 0.5% · GPA 3.80</div>
   </div>
 </header>
 
@@ -455,19 +409,19 @@
   <div class="xp-head reveal"><h3>Area of expertise</h3><span class="label">Design × Technology × Data</span></div>
   <div class="xp">
     <article class="pass">
-      <div class="pass-top"><span class="pass-no">NO. 01</span><span class="pass-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#7CFF2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18C7 8 17 8 20 18"/><rect x="10" y="6" width="4" height="4" rx="1" fill="#7CFF2B" stroke="none"/><path d="M4 18h.01M20 18h.01" stroke-width="4"/></svg></span></div>
+      <div class="pass-top"><span class="pass-no">NO. 01</span><span class="pass-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18C7 8 17 8 20 18"/><rect x="10" y="6" width="4" height="4" rx="1" fill="currentColor" stroke="none"/><path d="M4 18h.01M20 18h.01" stroke-width="4"/></svg></span></div>
       <h4>UI/UX &amp; <em>Product Design</em></h4>
       <p>Make it easy to understand, and easy to use.</p>
       <ul><li>Figma</li><li>User research</li><li>Wireframing</li><li>Prototyping</li><li>Usability testing</li></ul>
     </article>
     <article class="pass">
-      <div class="pass-top"><span class="pass-no">NO. 02</span><span class="pass-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#7CFF2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/></svg></span></div>
+      <div class="pass-top"><span class="pass-no">NO. 02</span><span class="pass-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/></svg></span></div>
       <h4>Build &amp; <em>Prototype</em></h4>
       <p>Turn the design into something real that people can click.</p>
       <ul><li>HTML / CSS / JS</li><li>Apps Script</li><li>SQL &amp; Oracle</li><li>GitHub</li><li>Figma prototyping</li></ul>
     </article>
     <article class="pass">
-      <div class="pass-top"><span class="pass-no">NO. 03</span><span class="pass-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#7CFF2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19v-6M12 19V5M19 19v-9" stroke-width="2.4"/></svg></span></div>
+      <div class="pass-top"><span class="pass-no">NO. 03</span><span class="pass-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19v-6M12 19V5M19 19v-9" stroke-width="2.4"/></svg></span></div>
       <h4>Data &amp; <em>Growth</em></h4>
       <p>Measure what people really do, then make it better.</p>
       <ul><li>Looker Studio</li><li>Tableau</li><li>SEO</li><li>Funnel &amp; CRM</li><li>Market research</li></ul>
@@ -614,127 +568,36 @@
     lenis ? lenis.scrollTo(el, { duration: 1.1 }) : el.scrollIntoView();
   }));
 
-  /* ---------- lanyard: verlet rope + swinging card ---------- */
-  const lan = document.getElementById('lanyard'), badge = document.getElementById('badge'), tilt = document.getElementById('badgeTilt');
-  const sBase = document.getElementById('sBase'), sDots = document.getElementById('sDots'), strapFade = document.getElementById('strapFade');
-  const SEG = 14, GRAV = 2200, DAMP = 0.992, ITER = 14;
-  let rope = [], P, Q, anchor, segLen, cardLen, grab = null, yaw = 0, sleeping = false, still = 0;
-  const pt = (x, y) => ({ x, y, px: x, py: y });
-  function build(swing) {
-    const w = lan.clientWidth, h = lan.clientHeight, mobile = innerWidth <= 820;
-    const bh = badge.offsetHeight;
-    anchor = { x: mobile ? w / 2 : w * (innerWidth < 1100 ? 0.66 : 0.5), y: mobile ? -10 : -180 };
-    const clipY = (mobile ? 110 : Math.max(170, h * 0.22)) - 26;
-    const ropeLen = clipY - anchor.y;
-    segLen = ropeLen / SEG; cardLen = bh * 0.62;           // rod from clip to the card's centre of mass
-    const a = swing || 0, sx = Math.sin(a), sy = Math.cos(a);
-    rope = [];
-    for (let i = 0; i <= SEG; i++) rope.push(pt(anchor.x + sx * segLen * i, anchor.y + sy * segLen * i));
-    P = rope[SEG];
-    Q = pt(P.x + sx * cardLen, P.y + sy * cardLen);
-    sleeping = false; still = 0;
+  /* ---------- hero pass: tap to flip, tilts toward the pointer ---------- */
+  const badge = document.getElementById('badge'), tilt = document.getElementById('badgeTilt'), hero = document.getElementById('home');
+  const chips = gsap.utils.toArray('.chip');
+  const flip = () => badge.classList.toggle('flipped');
+  badge.addEventListener('click', flip);
+  badge.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    const depth = [[22, 14], [-18, -12], [-22, 12], [20, -14]];
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+      gsap.to(tilt, { rotateY: nx * 18, rotateX: -ny * 12, duration: 0.8, ease: 'power3' });
+      chips.forEach((c, i) => gsap.to(c, { x: nx * depth[i][0], y: ny * depth[i][1], duration: 0.9, ease: 'power3' }));
+    });
+    hero.addEventListener('pointerleave', () => {
+      gsap.to(tilt, { rotateY: 0, rotateX: 0, duration: 1, ease: 'elastic.out(1, 0.6)' });
+      gsap.to(chips, { x: 0, y: 0, duration: 1, ease: 'power3' });
+    });
   }
-  function satisfy(a, b, len, pinA) {
-    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, diff = (d - len) / d;
-    if (pinA) { b.x -= dx * diff; b.y -= dy * diff; return; }
-    a.x += dx * diff * 0.5; a.y += dy * diff * 0.5; b.x -= dx * diff * 0.5; b.y -= dy * diff * 0.5;
-  }
-  function step(dt) {
-    const pts = rope.slice(1).concat(Q);
-    for (const p of pts) {
-      const vx = (p.x - p.px) * DAMP, vy = (p.y - p.py) * DAMP;
-      p.px = p.x; p.py = p.y;
-      p.x += vx; p.y += vy + GRAV * dt * dt;
-    }
-    for (let k = 0; k < ITER; k++) {
-      rope[0].x = anchor.x; rope[0].y = anchor.y;
-      for (let i = 0; i < SEG; i++) satisfy(rope[i], rope[i + 1], segLen, i === 0);
-      satisfy(P, Q, cardLen, false);
-      if (grab) {
-        // pull the grabbed spot on the card to the pointer
-        const gx = P.x + (Q.x - P.x) * grab.t + grab.ox, gy = P.y + (Q.y - P.y) * grab.t;
-        const cx = grab.x - gx, cy = grab.y - gy;
-        P.x += cx; P.y += cy; Q.x += cx; Q.y += cy;
-      }
-    }
-  }
-  function draw() {
-    const bw = badge.offsetWidth, ang = Math.atan2(Q.x - P.x, Q.y - P.y);
-    const vx = Q.x - Q.px;
-    yaw += (gsap.utils.clamp(-28, 28, vx * 1.6) - yaw) * 0.12;   // card turns a little in 3D as it swings
-    badge.style.transform = `translate(${P.x - bw / 2}px, ${P.y + 26}px) rotate(${-ang}rad)`;
-    tilt.style.transform = `perspective(1100px) rotateY(${yaw}deg) rotateX(${gsap.utils.clamp(-10, 10, -(Q.y - Q.py) * 0.8)}deg)`;
-    let d = `M${rope[0].x},${rope[0].y}`;
-    for (let i = 1; i < rope.length - 1; i++) {
-      const mx = (rope[i].x + rope[i + 1].x) / 2, my = (rope[i].y + rope[i + 1].y) / 2;
-      d += ` Q${rope[i].x},${rope[i].y} ${mx},${my}`;
-    }
-    d += ` L${P.x},${P.y}`;
-    sBase.setAttribute('d', d); sDots.setAttribute('d', d);
-    strapFade.setAttribute('y1', Math.max(anchor.y, -20)); strapFade.setAttribute('y2', P.y);
-  }
-  badge.style.transformOrigin = '50% 0';
-  const prefersStill = reduce;
-  build(prefersStill ? 0 : (innerWidth <= 820 ? -0.35 : -0.75));
-  let acc = 0, last = performance.now();
-  gsap.ticker.add(() => {
-    const now = performance.now(); acc += Math.min(0.05, (now - last) / 1000); last = now;
-    if (sleeping && !grab) return;
-    const h = 1 / 120;
-    while (acc >= h) { step(h); acc -= h; }
-    draw();
-    const energy = Math.abs(Q.x - Q.px) + Math.abs(Q.y - Q.py) + Math.abs(P.x - P.px);
-    // only rest once it has been calm for a while and hangs straight, not at the top of a swing
-    still = !grab && energy < 0.02 && Math.abs(Q.x - anchor.x) < 0.5 ? still + 1 : 0;
-    sleeping = still > 90;
-  });
-  let lastW = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; build(0); } });
-
-  let downAt = null;
-  badge.addEventListener('pointerdown', e => {
-    const r = badge.getBoundingClientRect(), lr = lan.getBoundingClientRect();
-    const bh = badge.offsetHeight;
-    // where on the card did we grab it (0 = clip, 1 = centre of mass)
-    const local = Math.max(0, Math.min(1, ((e.clientY - r.top) / bh) / 0.62));
-    grab = { t: Math.min(local, 1.4), ox: 0, x: e.clientX - lr.left, y: e.clientY - lr.top };
-    const gx = P.x + (Q.x - P.x) * grab.t; grab.ox = grab.x - gx;
-    downAt = { x: e.clientX, y: e.clientY, t: performance.now() };
-    sleeping = false; badge.setPointerCapture(e.pointerId); badge.classList.add('grab');
-  });
-  badge.addEventListener('pointermove', e => {
-    if (!grab) return;
-    const lr = lan.getBoundingClientRect();
-    grab.x = e.clientX - lr.left; grab.y = e.clientY - lr.top;
-  });
-  const release = e => {
-    if (!grab) return;
-    grab = null; badge.classList.remove('grab');
-    // a hard flick shouldn't throw the card over the top
-    for (const p of rope.concat(Q)) {
-      p.px = p.x - gsap.utils.clamp(-14, 14, p.x - p.px);
-      p.py = p.y - gsap.utils.clamp(-14, 14, p.y - p.py);
-    }
-    const moved = downAt ? Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) : 99;
-    if (moved < 6 && performance.now() - downAt.t < 350) flip(e.clientX);
-  };
-  function flip(fromX) {
-    badge.classList.toggle('flipped');
-    // a tap nudges the card, so it swings a little while it turns
-    const r = badge.getBoundingClientRect(), side = fromX < r.left + r.width / 2 ? 1 : -1;
-    Q.px -= side * 6; sleeping = false;
-  }
-  badge.addEventListener('pointerup', release);
-  badge.addEventListener('pointercancel', release);
-  badge.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(0); } });
 
   /* ---------- rotating accent word ---------- */
-  const words = [...document.querySelectorAll('.swap span')];
+  const words = [...document.querySelectorAll('.swap span')], swapBox = document.querySelector('h1 .swap');
+  const fitSwap = w => swapBox.style.width = w.offsetWidth + 'px';
   gsap.set(words.slice(1), { yPercent: 110 });
+  fitSwap(words[0]);
+  document.fonts && document.fonts.ready.then(() => fitSwap(words.find(w => !gsap.getProperty(w, 'yPercent')) || words[0]));
   if (!reduce) {
     let i = 0;
     setInterval(() => {
       const cur = words[i], nxt = words[(i = (i + 1) % words.length)];
+      fitSwap(nxt);
       gsap.to(cur, { yPercent: -110, duration: 0.5, ease: 'power3.in' });
       gsap.fromTo(nxt, { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'power3.out', delay: 0.18 });
     }, 2800);
@@ -747,8 +610,11 @@
     if (!motion) { gsap.set('.reveal', { opacity: 1, y: 0 }); gsap.set('.work-head', { opacity: 1 }); return; }
 
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('h1 .w > span, h1 .swap', { yPercent: 110, duration: 0.7, stagger: 0.05 })
-      .from('.sub, .ctas, .hint', { opacity: 0, y: 16, duration: 0.5, stagger: 0.07 }, '-=0.45');
+    tl.from('.eyebrow', { y: 12, opacity: 0, duration: 0.5 })
+      .from('h1 .w > span, h1 .swap', { yPercent: 110, duration: 0.7, stagger: 0.05 }, '-=0.3')
+      .from('.sub, .hero .ctas', { opacity: 0, y: 16, duration: 0.5, stagger: 0.07 }, '-=0.45')
+      .from('.hero-pass', { y: 60, opacity: 0, duration: 0.9 }, '-=0.3')
+      .from('.chip', { scale: 0.8, opacity: 0, duration: 0.5, stagger: 0.08, ease: 'back.out(2)' }, '-=0.6');
 
     /* reveals */
     ScrollTrigger.batch('.reveal', { start: 'top 88%', once: true,
@@ -916,7 +782,7 @@
       const text = t && t.dataset.cursor;
       cur.classList.toggle('label', !!text);
       cur.classList.toggle('link', !!t && !text);
-      if (text) lbl.textContent = t === badge && badge.classList.contains('grab') ? 'Drag' : text;
+      if (text) lbl.textContent = text;
     });
   }
 
