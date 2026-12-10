@@ -141,28 +141,11 @@
   .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 8px 6px}
   .meta b{font-size:16px;letter-spacing:-.02em;font-weight:600}
   .meta .label{font-size:10px;white-space:nowrap}
-  /* faux thumbs */
-  .t-dash{background:#141414;padding:18px;display:flex;align-items:flex-end;gap:8px}
-  .t-dash i{flex:1;border-radius:5px 5px 2px 2px;background:#3A3A3C}
-  .t-dash i.hi{background:linear-gradient(var(--accent-light),var(--accent))}
-  .t-dash::before{content:"Revenue by state";position:absolute;top:16px;left:18px;font:500 11px var(--mono);color:#8E8E93;letter-spacing:.04em}
-  .t-sheet{background:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:100% 22px,64px 100%;box-shadow:inset 0 0 0 1px var(--line)}
-  .t-sheet::before{content:"";position:absolute;left:64px;right:20%;top:44px;height:22px;background:rgba(var(--accent-rgb),.12);box-shadow:inset 0 0 0 1.5px var(--accent)}
-  .t-sheet::after{content:"onFormSubmit() → email sent";position:absolute;right:14px;bottom:14px;font:600 11px var(--mono);background:#141414;color:#fff;padding:8px 10px;border-radius:8px}
-  .t-serp{background:var(--paper);padding:20px;box-shadow:inset 0 0 0 1px var(--line)}
-  .t-serp p{height:8px;border-radius:4px;background:#ECECEF;margin-top:8px}
-  .t-serp p.t{height:11px;width:66%;background:#C9C9CF;margin-top:18px}
-  .t-serp p.t.me{background:var(--accent)}
-  .t-serp p.t.me::after{content:"#1";position:relative;left:calc(100% + 10px);top:-3px;font:700 11px var(--mono);color:var(--accent-text)}
-  .t-poster{background:linear-gradient(150deg,var(--accent-light),var(--accent) 55%,var(--accent-deep));color:var(--on-accent);padding:20px;font-weight:800;font-size:clamp(22px,2.2vw,32px);line-height:.95;letter-spacing:-.04em}
-  .t-poster small{position:absolute;bottom:16px;left:20px;font:600 10px var(--mono);letter-spacing:.14em;opacity:.8}
-  .t-phone{background:#EDEAE4;display:grid;place-items:center}
-  .t-phone b{width:74px;height:140px;border-radius:18px;background:#141414;box-shadow:inset 0 0 0 4px #2C2C2E;position:relative}
-  .t-phone b::after{content:"P";position:absolute;inset:20px 12px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent);font-size:28px;font-weight:800}
-  .t-web{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);padding:30px 18px 18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-  .t-web::before{content:"";position:absolute;top:10px;left:14px;width:36px;height:8px;border-radius:4px;background:radial-gradient(circle,#FF5F57 3px,transparent 3.5px) 0 0/12px 8px repeat-x}
-  .t-web i{border-radius:8px;background:linear-gradient(160deg,var(--accent-soft),var(--accent-mid))}
-  .t-web i:first-child{grid-column:1/3;grid-row:1/3}
+  /* project covers: the first one spans two columns */
+  .card.wide{grid-column:span 2}
+  .thumb.cover{background:var(--cbg)}
+  .thumb.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+  .case-media .thumb.cover img{object-fit:contain;object-position:50% 50%}
 
   /* about: intro + area of expertise as three passes */
   .about-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;margin-bottom:72px}
@@ -241,6 +224,7 @@
   .case-close{position:absolute;top:18px;right:18px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(0,0,0,.06);font-size:20px;cursor:pointer;color:var(--ink);transition:transform .08s}
   .case-close:active{transform:scale(.94)}
   .case-content{opacity:0}
+  .case-body .chips a{font-size:13px;padding:7px 11px;border-radius:9px;background:var(--accent-soft);color:var(--accent-text);font-weight:600}
   .case-body .chips span{font-size:13px;padding:7px 11px;border-radius:9px;background:var(--bg);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
 
   /* cursor */
@@ -283,7 +267,8 @@
     .work-title h2{font-size:clamp(46px,13vw,72px)}
     .work-head{display:none}
     .grid{grid-template-columns:1fr;grid-template-rows:none}
-    .thumb{flex:none;height:200px}
+    .thumb{flex:none;height:auto;aspect-ratio:1200/825}
+    .card.wide{grid-column:auto}
     .about-intro{grid-template-columns:1fr;gap:20px;margin-bottom:48px}
     .xp{grid-template-columns:1fr;gap:18px}
     .pass:nth-child(n){margin-top:0}
@@ -392,19 +377,18 @@
 <section class="work" id="work">
   <div class="work-title">
     <h2>Selected <em>work.</em></h2>
-    <p class="label">Six projects · keep scrolling</p>
+    <p class="label">Five projects · keep scrolling</p>
   </div>
   <div class="work-head">
     <h3>Selected work</h3>
-    <span class="label">2023 — now</span>
+    <span class="label">2025 — 2026</span>
   </div>
   <div class="grid">
-    <article class="card" data-i="0" data-cursor="View" role="button" tabindex="0" aria-haspopup="dialog"><div class="thumb t-dash"><i style="height:32%"></i><i style="height:50%"></i><i style="height:42%"></i><i class="hi" style="height:86%"></i><i style="height:58%"></i><i style="height:68%"></i><i style="height:46%"></i></div><div class="meta"><b>Olist EDA &amp; Dashboard</b><span class="label">BI · Python</span></div></article>
-    <article class="card" data-i="1" data-cursor="View" role="button" tabindex="0" aria-haspopup="dialog"><div class="thumb t-sheet"></div><div class="meta"><b>AIESEC CRM email flow</b><span class="label">Apps Script</span></div></article>
-    <article class="card" data-i="2" data-cursor="View" role="button" tabindex="0" aria-haspopup="dialog"><div class="thumb t-serp"><p class="t me"></p><p></p><p style="width:82%"></p><p class="t"></p><p style="width:60%"></p></div><div class="meta"><b>Platform &amp; SEO strategy</b><span class="label">AIESEC Indonesia</span></div></article>
-    <article class="card" data-i="3" data-cursor="View" role="button" tabindex="0" aria-haspopup="dialog"><div class="thumb t-poster">Go global<br>this summer.<small>oGV · PRODUCT MARKETING</small></div><div class="meta"><b>oGV product marketing</b><span class="label">Campaign</span></div></article>
-    <article class="card" data-i="4" data-cursor="View" role="button" tabindex="0" aria-haspopup="dialog"><div class="thumb t-phone"><b></b></div><div class="meta"><b>Smart Parking app</b><span class="label">System design</span></div></article>
-    <article class="card" data-i="5" data-cursor="View" role="button" tabindex="0" aria-haspopup="dialog"><div class="thumb t-web"><i></i><i></i><i></i><i></i></div><div class="meta"><b>BINUS Property web</b><span class="label">PHP · MySQL</span></div></article>
+    <article class="card wide" data-i="0" data-cursor="View" role="button" tabindex="0" aria-haspopup="dialog"><div class="thumb cover" style="--cbg:#0F7C6E"><img src="assets/work/ecoloop.webp" alt="EcoLoop cover" decoding="async" width="1200" height="825"></div><div class="meta"><b>EcoLoop</b><span class="label">UI/UX · Competition</span></div></article>
+    <article class="card" data-i="1" data-cursor="View" role="button" tabindex="0" aria-haspopup="dialog"><div class="thumb cover" style="--cbg:#227A36"><img src="assets/work/gudang-sampah.webp" alt="Gudang Sampah cover" decoding="async" width="1200" height="825"></div><div class="meta"><b>Gudang Sampah</b><span class="label">Product · Marketplace</span></div></article>
+    <article class="card" data-i="2" data-cursor="View" role="button" tabindex="0" aria-haspopup="dialog"><div class="thumb cover" style="--cbg:#1F5BD6"><img src="assets/work/byfood.webp" alt="ByFood cover" decoding="async" width="1200" height="825"></div><div class="meta"><b>ByFood</b><span class="label">Product · Business</span></div></article>
+    <article class="card" data-i="3" data-cursor="View" role="button" tabindex="0" aria-haspopup="dialog"><div class="thumb cover" style="--cbg:#3F3AC4"><img src="assets/work/smart-parking.webp" alt="Smart Parking cover" decoding="async" width="1200" height="825"></div><div class="meta"><b>Smart Parking</b><span class="label">System design · UI</span></div></article>
+    <article class="card" data-i="4" data-cursor="View" role="button" tabindex="0" aria-haspopup="dialog"><div class="thumb cover" style="--cbg:#D2442A"><img src="assets/work/aiesec.webp" alt="AIESEC campaigns cover" decoding="async" width="1200" height="825"></div><div class="meta"><b>AIESEC campaigns</b><span class="label">Product marketing</span></div></article>
   </div>
 </section>
 
@@ -501,6 +485,8 @@
       <ul id="caseDid"></ul>
       <h5>Tools</h5>
       <div class="chips" id="caseTools"></div>
+      <h5>Links</h5>
+      <div class="chips" id="caseLinks"></div>
       <div class="case-nav">
         <button class="btn ghost" type="button" id="casePrev">← Previous</button>
         <button class="btn ghost" type="button" id="caseNext">Next →</button>
@@ -713,30 +699,31 @@
 
   /* ---------- case pop-up ---------- */
   const CASES = [
-    { tag: 'Business Intelligence', title: 'Olist e-commerce EDA & dashboard',
-      lead: 'Exploratory analysis of the Olist Brazilian e-commerce dataset, turned into a dashboard that answers what drives orders, delivery and reviews.',
-      did: ['Cleaned and joined the orders, customers, payments and reviews tables', 'Explored sales by state, category and time to find where demand concentrates', 'Built a dashboard that puts the key questions on one screen'],
-      tools: ['Excel', 'Power Query', 'Looker Studio'] },
-    { tag: 'Automation · AIESEC', title: 'CRM email flow on Google Sheets',
-      lead: 'A sign-up CRM where every new form response gets matched to the right local committee and receives a personal follow-up email automatically.',
-      did: ['Designed the sheet structure for sign-ups, status and LC contacts', 'Wrote an Apps Script form-submit trigger that matches each lead to their LC', 'Sends emails with the right contact person, interview link and group link'],
-      tools: ['Google Sheets', 'Apps Script', 'Gmail'] },
-    { tag: 'SEO · AIESEC in Indonesia', title: 'National platform & SEO strategy',
-      lead: 'Led the national team that shaped how AIESEC in Indonesia gets found online and turns search traffic into better-qualified sign-ups.',
-      did: ['Set the content direction: long-tail informational posts and testimonials', 'Connected search intent to the programs people actually sign up for', 'Tracked digital leads separately, since they tend to be more self-driven'],
-      tools: ['Search Console', 'Looker Studio', 'Sheets'] },
-    { tag: 'Product marketing · AIESEC', title: 'oGV product marketing',
-      lead: 'Marketing for Global Volunteer: working from the root cause of drop-offs instead of shouting louder.',
-      did: ['Mapped the main pain points: unqualified sign-ups, ghosting and safety concerns', 'Made the self-funded model and requirements clear before people sign up', 'Balanced physical boothing for volume with digital for quality'],
-      tools: ['Figma', 'Meta Ads', 'Sheets'] },
-    { tag: 'System design · Course project', title: 'Smart Parking app',
-      lead: 'A course project designing a parking app, from the user flow to the system behind it.',
-      did: ['Defined the main user flow and the screens it needs', 'Designed the data model behind the app', 'Prototyped the interface'],
-      tools: ['Figma', 'MySQL'] },
-    { tag: 'Web development · Course project', title: 'BINUS Property web',
-      lead: 'A property listing website built as a course project, with a database-backed catalogue.',
-      did: ['Built the listing and detail pages in PHP', 'Designed the MySQL database for properties and users', 'Ran and tested it locally on XAMPP'],
-      tools: ['PHP', 'MySQL', 'XAMPP'] },
+    { tag: 'UI/UX Competition · 2026 · Team Leader & UI Designer', title: 'EcoLoop',
+      lead: 'A mobile app that makes waste sorting easier and more rewarding, with AI waste scanning, smart pickup scheduling, gamification and impact tracking.',
+      did: ['Led the team from discovery to testing: surveys, interviews, competitor analysis, empathy and affinity mapping', 'Turned research into a behaviour-change design that mixes education, convenience and rewards', 'Ran usability testing: SUS score 90 and an average SEQ of 5.72 / 6', 'Placed top 37 out of 112 teams'],
+      tools: ['Figma', 'User research', 'Usability testing'],
+      links: [['Prototype', 'https://www.figma.com/proto/kASJIRTHPZbHW7NKJjMdiw/EcoLoop?node-id=390-787&viewport=298%2C351%2C0.2&t=8uJvG7FeeqXgcqT5-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1'], ['Proposal', 'https://canva.link/vc1kmr9cl1laamy']] },
+    { tag: 'Course project · 2026 · Project Manager', title: 'Gudang Sampah',
+      lead: 'A food waste ecosystem that connects waste producers with processing partners through one marketplace, turning food waste into compost and animal feed.',
+      did: ['Researched food waste in Indonesia through stakeholder analysis, industry research and business model evaluation', 'Coordinated the team and kept every part of the proposal grounded in the research', 'Designed the app flow, including environmental impact tracking'],
+      tools: ['Figma', 'Business model', 'Stakeholder analysis'],
+      links: [['Prototype', 'https://www.figma.com/proto/C0ufxp6w8Mv5aIpk8FyOYs/Gudang-Sampah?node-id=19-20&page-id=0%3A1&starting-point-node-id=17%3A266&t=kas0aAVWnPdXbL8H-1'], ['Pitch deck', 'https://canva.link/utstq0bfx290k3r']] },
+    { tag: 'Course project · 2026 · Chief Marketing Officer', title: 'ByFood',
+      lead: 'A campus food ordering app that connects students with campus vendors through online ordering, pre-order scheduling, delivery and real-time tracking.',
+      did: ['Used design thinking to map the pain points of both students and vendors: long queues, short breaks, peak-hour bottlenecks', 'Shaped the value proposition, market research and customer acquisition plan', 'Explored campus delivery jobs for students as part of the business model'],
+      tools: ['Design thinking', 'Market research', 'Figma'],
+      links: [['Pitch deck', 'https://canva.link/7q9azpdzemb0udi']] },
+    { tag: 'Course project · 2025 · Team Leader & UI Designer', title: 'Smart Parking',
+      lead: 'A parking system with real-time slot allocation, online booking, QR-based access and automated payment, so drivers spend less time searching.',
+      did: ['Analysed parking problems: limited spots, inefficient allocation and long search times', 'Kept the analysis consistent across SWOT, feasibility, DFDs, use cases, class diagrams and ERDs', 'Designed the UI prototype from booking to QR entry and payment'],
+      tools: ['Figma', 'Systems analysis', 'ERD · DFD'],
+      links: [['Prototype', 'https://www.figma.com/proto/CD5VsinjvcqgtiJChzK39X/Smart-Parking?node-id=232-1236&viewport=-57%2C40%2C0.21&t=PdqRO8NqBP07vSbk-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=232%3A1236&show-proto-sidebar=1&page-id=0%3A1'], ['Proposal', 'https://docs.google.com/document/d/1fEbNNowGENAU7PqNvK_mADrqY3H5oG9Q2IRbIhLEPDA/edit?usp=sharing']] },
+    { tag: 'AIESEC · 2026 · Creative Design Lead', title: 'Global Volunteer & Global Talent campaigns',
+      lead: 'Marketing campaigns that make AIESEC\'s exchange programs easier to understand and more appealing to students and young professionals.',
+      did: ['Led the visual communication strategy with the marketing and operations teams', 'Created campaign concepts and promotional designs across digital channels', 'Turned complex program information into clear, engaging content while keeping the brand consistent'],
+      tools: ['Canva', 'Figma', 'Content strategy'],
+      links: [['Instagram', 'https://www.instagram.com/aiesecbinus/']] },
   ];
   const caseEl = document.getElementById('case'), panel = document.getElementById('casePanel');
   const cardEls = [...document.querySelectorAll('.card')];
@@ -748,6 +735,7 @@
     document.getElementById('caseLead').textContent = c.lead;
     document.getElementById('caseDid').innerHTML = c.did.map(d => `<li>${d}</li>`).join('');
     document.getElementById('caseTools').innerHTML = c.tools.map(t => `<span>${t}</span>`).join('');
+    document.getElementById('caseLinks').innerHTML = (c.links || []).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
     const media = document.getElementById('caseMedia');
     media.innerHTML = ''; media.appendChild(cardEls[i].querySelector('.thumb').cloneNode(true));
   }
