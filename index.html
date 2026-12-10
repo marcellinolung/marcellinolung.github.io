@@ -171,18 +171,6 @@
   .pass ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
   .pass li{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--bg);color:var(--ink-2)}
 
-  /* recognition: two big numbers that count up */
-  section.recog{padding-top:0}
-  .recog-head{margin-bottom:24px}
-  .recog-head h3{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;font-weight:700}
-  .recog-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .stat{background:var(--surface);border-radius:24px;padding:34px 36px;box-shadow:0 0 0 1px var(--line);position:relative;overflow:hidden}
-  .stat::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(rgba(var(--accent-rgb),.18),transparent 70%);pointer-events:none}
-  .num{display:block;font-size:clamp(60px,7.5vw,112px);letter-spacing:-.05em;line-height:1;font-weight:800;color:var(--accent);margin-top:20px;font-variant-numeric:tabular-nums}
-  .num small{font-size:.32em;color:var(--muted);margin-left:8px;letter-spacing:-.02em;font-weight:600}
-  .stat h4{font-size:20px;letter-spacing:-.02em;font-weight:600;margin-top:18px}
-  .stat p{color:var(--muted);margin-top:6px;font-size:16px;line-height:1.5}
-
   /* method: scroll-drawn chain */
   .method{padding-top:40px}
   .chain{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding-top:44px}
@@ -299,8 +287,6 @@
     .about-intro{grid-template-columns:1fr;gap:20px;margin-bottom:48px}
     .xp{grid-template-columns:1fr;gap:18px}
     .pass:nth-child(n){margin-top:0}
-    .recog-grid{grid-template-columns:1fr}
-    .stat{padding:26px 24px}
     .chain{grid-template-columns:1fr 1fr}
     .j-line{left:7px}
     .j-item{grid-template-columns:16px 1fr;column-gap:18px;padding-bottom:36px}
@@ -426,25 +412,6 @@
       <p>Measure what people really do, then make it better.</p>
       <ul><li>Looker Studio</li><li>Tableau</li><li>SEO</li><li>Funnel &amp; CRM</li><li>Market research</li></ul>
     </article>
-  </div>
-</section>
-
-<!-- RECOGNITION -->
-<section class="block recog" id="recognition">
-  <div class="recog-head reveal"><h3>Recognition</h3></div>
-  <div class="recog-grid">
-    <div class="stat reveal">
-      <span class="label">BINUS University · 2025</span>
-      <b class="num">Top <span class="count" data-from="100" data-to="0.5" data-dec="1">0.5</span>%</b>
-      <h4>SIS Outstanding Student 2025</h4>
-      <p>Awarded to the top 0.5% of students in the School of Information Systems.</p>
-    </div>
-    <div class="stat reveal">
-      <span class="label">BINUS University · 2024 — 2028</span>
-      <b class="num"><span class="count" data-from="0" data-to="3.80" data-dec="2">3.80</span><small>/ 4.00</small></b>
-      <h4>GPA, Information Systems</h4>
-      <p>Bachelor's degree in Information Systems.</p>
-    </div>
   </div>
 </section>
 
@@ -786,14 +753,6 @@
     });
   }
 
-
-  /* ---------- recognition numbers count to their value ---------- */
-  if (!reduce) document.querySelectorAll('.count').forEach(el => {
-    const from = +el.dataset.from, to = +el.dataset.to, dec = +el.dataset.dec, o = { v: from };
-    el.textContent = from.toFixed(dec);
-    gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: () => el.textContent = o.v.toFixed(dec),
-      scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
-  });
 
   /* ---------- expertise passes drop in one by one ---------- */
   if (!reduce) gsap.from('.pass', { y: -60, rotation: (i) => [-14, 10, -8][i], opacity: 0, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.12,
